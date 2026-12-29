@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Lantern help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Lantern help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Lantern by ear</a></li>
+</ul>
+</nav>
+<p>A game of drifting and shooting among lights, in the style of old LED handhelds. You fly the Lantern, a small salvage tug lost in a dark field. Crack the humming geodes, shatter the shards that fly out, and catch the sparks they leave to mend your hull. Watch for moths, because they come to your light. You can play it entirely by ear, from the pilot's seat. Sighted players see the whole field in lights. Both play the same game by the same rules.</p>
+<p>It is made from Ken Perry's game Lantern Drift.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-lantern/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none. Stereo headphones are best, but one ear or one speaker is enough.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar to start a sector.</li>
+<li>Turn with Left and Right Arrow toward the nearest sound, until it is bright and in the middle. Or hold F, which turns you by itself.</li>
+<li>When you hear fast high ticks, a shot will hit. Press the Space bar.</li>
+<li>When you hear a buzzing double beep, something is about to hit you. Shoot it, or push away with Up Arrow.</li>
+<li>Fly into sparks, which ring like small bells. They mend your hull.</li>
+<li>Shoot everything else, and the sector is clear.</li></ol>
+<p>Players who can see the field can turn off the sounds for blind players in Settings. Then only the game sounds are left: the bells, and what breaks, crashes or is caught. Game sounds, also in Settings, turns those off too.</p>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Turn. A short tap turns a little.</td></tr>
+<tr><th scope="row">Up Arrow</th><td>Push the way you face. You keep drifting afterward.</td></tr>
+<tr><th scope="row">Down Arrow</th><td>Brake</td></tr>
+<tr><th scope="row">Space bar</th><td>Start a sector. Shoot. Hold it to go on shooting.</td></tr>
+<tr><th scope="row">F</th><td>Hold it to turn toward the nearest target</td></tr>
+<tr><th scope="row">D</th><td>The three nearest things, and where they are</td></tr>
+<tr><th scope="row">G</th><td>Sparks, and where they are</td></tr>
+<tr><th scope="row">L</th><td>How you drift</td></tr>
+<tr><th scope="row">E</th><td>Hull</td></tr>
+<tr><th scope="row">S</th><td>Score, sector and how many targets are left</td></tr>
+<tr><th scope="row">K</th><td>Numbers of this game</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>Places are told like a clock around you: 12 o'clock is ahead, 3 is to your right, and 6 is behind you. Close is less than 150 steps away, near is less than 300, and far is more. The question keys never change the game.</p>
+<h3 id="game-controller">Game controller</h3>
+<p>A controller works at once when you connect it. You never need one.</p>
+<table><thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left stick, or left and right on the directional pad</th><td>Turn. The stick can turn slowly too.</td></tr>
+<tr><th scope="row">Right trigger, or up</th><td>Push</td></tr>
+<tr><th scope="row">Left trigger, or down</th><td>Brake</td></tr>
+<tr><th scope="row">A, or right bumper</th><td>Start a sector, shoot</td></tr>
+<tr><th scope="row">X, or left bumper</th><td>Hold it to turn toward the nearest target</td></tr>
+<tr><th scope="row">Y</th><td>What is near</td></tr>
+<tr><th scope="row">Back</th><td>Score</td></tr>
+<tr><th scope="row">Start</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>In menus, use the stick or the directional pad, A to choose, and B to go back. If the controller can shake, it does when you crash. If a controller is disconnected during play, the game stops.</p>
+<h2 id="rules">Rules</h2>
+<h3 id="the-field">The field</h3>
+<p>The field is 1000 steps wide and 700 high. It wraps around: if you fly out at one edge, you come back at the other. So do all other things.</p>
+<table><thead><tr><th scope="col">Thing</th><th scope="col">What it does</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Geode</th><td>Drifts slowly. Breaks into two shards.</td><td>10</td></tr>
+<tr><th scope="row">Shard</th><td>Small and quicker. Three in ten leave a spark.</td><td>25</td></tr>
+<tr><th scope="row">Moth</th><td>Comes after you, but cannot turn sharply</td><td>60</td></tr>
+<tr><th scope="row">Spark</th><td>Fly into it. It mends one part of the hull, and fades after 20 seconds.</td><td>5</td></tr></tbody></table>
+<h3 id="your-ship">Your ship</h3>
+<ul><li>You turn by 170 degrees in a second.</li>
+<li>A shot flies for 0.8 seconds. Then it is gone. You can shoot every 0.22 seconds.</li>
+<li>The hull has 4 parts. A crash takes one, and breaks what you hit, but leaves no spark. Then nothing can hit you for 3 seconds.</li>
+<li>Without a hull, the game is over.</li></ul>
+<h3 id="sectors">Sectors</h3>
+<ul><li>The first sector has 2 geodes, and each sector has one more, up to 7. Challenging starts with 3.</li>
+<li>Moths come from the second sector on: one there, two in the third, and up to 5. They come one at a time.</li>
+<li>A sector is clear when no geode, shard or moth is left. That gives 50 points, times the number of the sector.</li>
+<li>Then you come to rest, and the next sector waits until you start it. Your hull stays as it is.</li>
+<li>The first eight sectors are Quiet Shoals, Glass Orchard, The Low Choir, Tinder Reach, Moth Harbor, The Long Hush, Brindle Deep and Last Lamp. In the endless drift the names then begin again.</li></ul>
+<h3 id="difficulty">Difficulty</h3>
+<table><thead><tr><th scope="col"></th><th scope="col">Easy</th><th scope="col">Standard</th><th scope="col">Challenging</th></tr></thead><tbody><tr><th scope="row">Speed of everything else</th><td>0.6</td><td>1</td><td>1.4</td></tr>
+<tr><th scope="row">It grows in each sector by</th><td>2 percent</td><td>5 percent</td><td>8 percent</td></tr>
+<tr><th scope="row">How far a shot may miss and still hit</th><td>14 steps</td><td>8 steps</td><td>3 steps</td></tr>
+<tr><th scope="row">How fast F turns you</th><td>As fast as the arrows</td><td>0.6 of that</td><td>0.3 of that</td></tr>
+<tr><th scope="row">Seconds between moths</th><td>14</td><td>10</td><td>6</td></tr>
+<tr><th scope="row">Geodes in the first sector</th><td>2</td><td>2</td><td>3</td></tr></tbody></table>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game</strong> chooses which one that is.</li>
+<li><strong>Options</strong> has the difficulty and the practice.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<p>The games are:</p>
+<ul><li><strong>Endless drift:</strong> sector after sector, until your hull breaks.</li>
+<li><strong>Eight sectors:</strong> it ends when Last Lamp is clear.</li>
+<li><strong>Two players, one after the other:</strong> both start in the same field. The higher score wins.</li></ul>
+<h2 id="options">Options</h2>
+<ul><li><strong>Difficulty:</strong> easy; standard; challenging. At first standard. All games and the practice use it, and each difficulty has its own high scores.</li>
+<li><strong>Practice:</strong> Aiming; Catching sparks; Dodging; Moths; Practice guide. In practice your hull cannot break, and it goes on until you leave it.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Lantern</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the game sounds and no speech.</li>
+<li>Game sounds: on or off. These are all the other sounds in a game. When off, the sounds for blind players and the opening announcement do not change.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li>
+<li>Game controller: on or off</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Lantern by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Help, then Learn the sounds. Play the geode ahead and behind, then the shard, the moth and the spark.</li>
+<li>In Options, open Practice, then Aiming. Turn until you hear the fast ticks, and press the Space bar.</li>
+<li>Do it again, but hold F and wait for the ticks.</li>
+<li>Open Catching sparks. Hold F to face the bells, then push with Up Arrow.</li>
+<li>Open Dodging. When you hear the double beep, push to one side.</li>
+<li>Set Difficulty to easy, and play Eight sectors.</li></ol>
+<h3 id="where-everything-is">Where everything is</h3>
+<p>You hear the field from the pilot's seat, so everything moves around you when you turn.</p>
+<ul><li><strong>Left and right are sides.</strong> What is in the middle is right ahead of you, or right behind you.</li>
+<li><strong>Bright is ahead, and dull is behind.</strong> Each thing has two voices. The one for behind is lower and has no edge.</li>
+<li><strong>Loud and fast is close.</strong> Far things are soft, and sound about once a second.</li></ul>
+<p>Only the four nearest things sound. They take turns, so two of them never sound at once. D tells the three nearest, with their places on a clock.</p>
+<h3 id="aiming">Aiming</h3>
+<ol><li>If the sound is dull, turn either way until it gets bright.</li>
+<li>Turn toward its side until it is in the middle.</li>
+<li>Then tap Left or Right Arrow until you hear the fast high ticks. They mean that a shot would hit right now. They already count in how you both drift.</li>
+<li>Shoot.</li></ol>
+<p>While you turn, you hear a click for each hour of the clock. Three clicks are a quarter turn.</p>
+<p>Holding F does the turning for you. On easy it is as quick as the arrows. On the harder levels it is slower, so it pays to turn most of the way yourself.</p>
+<h3 id="flying">Flying</h3>
+<p>There is nothing to hold on to. After a push you drift on, and slow down only a little. To change your way, turn and push again, or brake first. L tells you where you drift, on the clock around you.</p>
+<p>It is fine to stand still and shoot. But moths come to you, and shards fly everywhere, so be ready to push.</p>
+<h3 id="the-crash-warning">The crash warning</h3>
+<p>The double beep sounds from about 1.3 seconds before a crash, from the side where the danger is. Push across its way, and not away from it. If it is right ahead of you, shooting is often quicker.</p>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">A geode</th><td>A low hum</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A shard</th><td>A short, high knock</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A moth</th><td>A rough buzz</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A spark</th><td>A small bell</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Any of them behind you</th><td>The same rhythm, but lower and dull</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A shot would hit now</th><td>Fast high ticks</td><td>The same</td></tr>
+<tr><th scope="row">Something is about to hit you</th><td>A buzzing double beep, dull if it is behind you</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A moth arrives</th><td>Its buzz three times, rising</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Your engine</th><td>A low rumble, as long as you push</td><td>The same</td></tr>
+<tr><th scope="row">You turn by one hour</th><td>A tiny click</td><td>Ticks tell the way</td></tr>
+<tr><th scope="row">You shoot</th><td>A short zap that falls</td><td>The same</td></tr>
+<tr><th scope="row">A geode breaks</th><td>A deep crunch</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A shard shatters</th><td>A bright crash</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A moth is gone</th><td>A buzz that falls away</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">You catch a spark</th><td>A slide up, then one bell for each part of the hull</td><td>The same</td></tr>
+<tr><th scope="row">You crash</th><td>A thud, then one low note for each part that is left</td><td>The same</td></tr>
+<tr><th scope="row">Only one part of the hull is left</th><td>Your heart</td><td>The same</td></tr>
+<tr><th scope="row">A spark fades away</th><td>A soft slide down</td><td>The same</td></tr>
+<tr><th scope="row">You cannot do that now</th><td>A tiny low buzz</td><td>The same</td></tr>
+<tr><th scope="row">Get ready, and go</th><td>Two low notes, then a bell</td><td>The same</td></tr>
+<tr><th scope="row">The sector is clear</th><td>A quick tune of five bells</td><td>The same</td></tr></tbody></table>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Say it first.</strong> In Aiming, say the hour of the geode, then press D.</li>
+<li><strong>No help.</strong> In Aiming, break ten geodes without F. S tells how many shots you needed.</li>
+<li><strong>Sharp turns.</strong> In Moths, let the moth come close, then push past it, and shoot it as it swings around.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at Sounds for blind players, Game sounds and the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-lantern/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
