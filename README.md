@@ -67,25 +67,6 @@ Places are told like a clock around you: 12 o'clock is ahead, 3 is to your
 right, and 6 is behind you. Close is less than 150 steps away, near is less
 than 300, and far is more. The question keys never change the game.
 
-### Game controller
-
-A controller works at once when you connect it. You never need one.
-
-| Control | What it does |
-|---|---|
-| Left stick, or left and right on the directional pad | Turn. The stick can turn slowly too. |
-| Right trigger, or up | Push |
-| Left trigger, or down | Brake |
-| A, or right bumper | Start a sector, shoot |
-| X, or left bumper | Hold it to turn toward the nearest target |
-| Y | What is near |
-| Back | Score |
-| Start | Stop the game and open the game menu |
-
-In menus, use the stick or the directional pad, A to choose, and B to go back.
-If the controller can shake, it does when you crash. If a controller is
-disconnected during play, the game stops.
-
 ## Rules
 
 ### The field
@@ -159,6 +140,41 @@ The games are:
 - **Practice:** Aiming; Catching sparks; Dodging; Moths; Practice guide. In
   practice your hull cannot break, and it goes on until you leave it.
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### In the game
+
+| Control | What it does |
+| --- | --- |
+| Left stick, or left and right on the directional pad | Turn. The stick can turn slowly too. |
+| Right trigger, or up | Push. |
+| Left trigger, or down | Brake. |
+| A, or right bumper | Start a sector, shoot. Hold it to go on shooting. |
+| X, or left bumper | Hold it to turn toward the nearest target. |
+| Y | The three nearest things, and where they are. |
+| Back | Score, sector and how many targets are left. |
+| Start | Stop the game and open the game menu. |
+| Press the left stick | The last message again. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Sparks, and where they are; How you drift; Hull; Numbers of this game. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Lantern`.
@@ -231,6 +247,8 @@ line](https://cli.github.com/).
 - `game.py`: the rules, with no sound, picture or keys
 - `engine.py`: the steady clock under the rules
 - `gamemenu.py`: the main menu, with the games and their options
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: this game's keys, words and use of sounds
 - `pad.py`: game controllers
 - `shell.py`: menus, speech, settings and the window
