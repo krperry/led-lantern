@@ -8,9 +8,10 @@ from game import (BRAKE, FIRE, FULL_HULL, GEODE, LEFT, LEVELS, LIVE, MOTH,
                   OVER, READY, RIGHT, SET, SHARD, SPARK, THRUST, TRACK, Game,
                   Rules)
 from gamemenu import DRILLS, EXTENDED, GameMenu, choices
+from gamepad import CONTROLLERS, SWITCH
 from pad import Pads
 from picture import Field
-from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
+from shell import LEARN, QUIZ, VOLUMES, Shell, plural
 from sounds import NEAREST
 
 HOLD = {pygame.K_LEFT: LEFT, pygame.K_RIGHT: RIGHT, pygame.K_UP: THRUST,
@@ -97,7 +98,6 @@ class App(GameMenu, Shell):
     OPTIONS = {
         **choices(GAMES),
         "Difficulty": (tuple(LEVELS), "standard"),
-        "Game controller": (ON_OFF, "on"),
         "Drifting things volume": (VOLUMES, "100"),
         "Aiming volume": (VOLUMES, "80"),
         "Warning volume": (VOLUMES, "100"),
@@ -110,7 +110,6 @@ class App(GameMenu, Shell):
     PAGES = {
         DRILLS: ["Aiming", "Catching sparks", "Dodging", "Moths",
                  "Practice guide"],
-        "Settings": ["Game controller"],
         "Help": [LEARN, QUIZ, "How to play", "Full help page", "About"],
         "Game menu": ["Go on with the game", AGAIN, "Settings", "Help",
                       "Leave the game"]}
@@ -222,10 +221,14 @@ class App(GameMenu, Shell):
     # ---- game controllers ------------------------------------------------
     def handle(self, event):
         words = self.pads.event(event)
+        self.hear_pads(words, event)
+
+    def hear_pads(self, words, event=None):
         if not words:
-            super().handle(event)
+            if event:
+                super().handle(event)
         elif self.page == "game" and self.busy():
-            if "disconnected" in words and self.is_on("Game controller"):
+            if "disconnected" in words and self.extras_on(CONTROLLERS):
                 self.open_game_menu(silent=True)
                 self.say(f"{words} The game is stopped. Game menu. "
                          f"{self.page_items()[0]}")
@@ -233,7 +236,12 @@ class App(GameMenu, Shell):
             self.say(words)
 
     def update(self, seconds):
-        if self.pads.all and self.is_on("Game controller"):
+        if self.pads.lost:
+            self.pads.lost = False
+            self.hear_pads("Controller disconnected.")
+        if not self.extras_on(CONTROLLERS):
+            self.pads.all.clear()
+        if self.pads.all:
             down, up, steer = self.pads.poll(self.page == "game")
             for key in up:
                 self.key_up(key)
@@ -361,7 +369,8 @@ class App(GameMenu, Shell):
 
     def on_crash(self, hull):
         self.play("result", "crash", hull)
-        self.pads.rumble()
+        if self.extras_on(SWITCH):
+            self.pads.rumble()
         self.message = f"Crash! Hull {hull}."
 
     def on_caught(self, hull):

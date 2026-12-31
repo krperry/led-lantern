@@ -359,6 +359,7 @@ class FakePad:
 def test_a_controller_plays_and_chooses(app):
     pad = FakePad()
     app.pads.all = {1: pad}
+    app.chosen["Game controllers"] = "on"
     g = go(app, (GEODE, 300, 0))
     pad.stick, pad.buttons = 1.0, ("rt", "a")
     run_for(app, 0.1)
@@ -371,7 +372,7 @@ def test_a_controller_plays_and_chooses(app):
     pad.buttons = ("down",)
     run_for(app, 0.02)
     assert app.spoken[-1] == main.AGAIN
-    app.chosen["Game controller"] = "off"
+    app.chosen["Game controllers"] = "off"
     pad.buttons = ()
     run_for(app, 0.02)
     pad.buttons = ("down",)
@@ -384,5 +385,6 @@ def test_losing_the_controller_stops_the_game(app, monkeypatch):
         pytest.skip("no controllers here")
     go(app, (GEODE, 300, 0))
     app.pads.all = {1: FakePad()}
+    app.chosen["Game controllers"] = "on"
     app.handle(pygame.event.Event(pygame.JOYDEVICEREMOVED, instance_id=1))
     assert app.page == "Game menu" and "disconnected" in app.spoken[-1]
