@@ -87,7 +87,7 @@ GUIDE = [
 
 
 class App(GameMenu, Shell):
-    NAME, VERSION = "LED Lantern", "1.0.0"
+    NAME, VERSION = "LED Lantern", "1.1.0"
     CHANNELS = {
         "around": "Drifting things volume", "aim": "Aiming volume",
         "warning": "Warning volume", "ship": "Ship volume",
