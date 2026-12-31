@@ -46,7 +46,7 @@ the harder levels it is slower, so it pays to turn most of the way yourself.
 ## Flying
 
 There is nothing to hold on to. After a push you drift on, and slow down only
-a little. To change your way, turn and push again, or brake first. L tells you
+a little. To change your way, turn and push again, or brake first. W tells you
 where you drift, on the clock around you.
 
 It is fine to stand still and shoot. But moths come to you, and shards fly
@@ -115,7 +115,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 

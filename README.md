@@ -55,11 +55,11 @@ crashes or is caught. Game sounds, also in Settings, turns those off too.
 | F | Hold it to turn toward the nearest target |
 | D | The three nearest things, and where they are |
 | G | Sparks, and where they are |
-| L | How you drift |
+| W | How you drift |
 | E | Hull |
 | S | Score, sector and how many targets are left |
 | K | Numbers of this game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 

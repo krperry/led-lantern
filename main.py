@@ -51,7 +51,7 @@ HELP = [
     "The field wraps around. If you fly out at one edge, you come back at "
     "the other.",
     "While you turn, you hear a click for each hour of a clock.",
-    "To ask: D for what is near, G for sparks, L for how you fly, E for the "
+    "To ask: D for what is near, G for sparks, W for how you fly, E for the "
     "hull, S for the score, and K for numbers. Places are told like a clock: "
     "12 o'clock is ahead, and 3 is to your right.",
     "Points: a geode 10, a shard 25, a moth 60, and a spark 5. A clear "
@@ -66,8 +66,8 @@ HELP = [
     "pushes, and the left trigger brakes. A shoots, X turns to the nearest "
     "target, Y tells what is near, Back tells the score, and Start opens the "
     "game menu.",
-    "Backspace says the last message again. Escape stops the game. F1 tells "
-    "you what to do now.",
+    "Backspace or Grave, the key above Tab, says the last message again. "
+    "Escape stops the game. F1 tells you what to do now.",
 ]
 GUIDE = [
     "Start with Learn the sounds. Know the geode ahead and behind, and the "
@@ -87,7 +87,7 @@ GUIDE = [
 
 
 class App(GameMenu, Shell):
-    NAME, VERSION = "LED Lantern", "1.1.0"
+    NAME, VERSION = "LED Lantern", "1.2.0"
     CHANNELS = {
         "around": "Drifting things volume", "aim": "Aiming volume",
         "warning": "Warning volume", "ship": "Ship volume",
@@ -189,6 +189,7 @@ class App(GameMenu, Shell):
     def game_key(self, key):
         g = self.game
         ask = {pygame.K_d: self.near_text, pygame.K_g: self.sparks_text,
+               pygame.K_w: self.flight_text,
                pygame.K_l: self.flight_text, pygame.K_e: self.hull_text,
                pygame.K_s: self.score_text, pygame.K_k: self.numbers_text}
         if key in ask:

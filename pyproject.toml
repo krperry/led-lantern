@@ -1,6 +1,6 @@
 [project]
 name = "led-lantern"
-version = "1.1.0"
+version = "1.2.0"
 description = "Accessible space game of drifting lights, played by sight or by ear"
 license = "MIT"
 requires-python = ">=3.10"

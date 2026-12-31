@@ -81,7 +81,8 @@ def test_asking_never_changes_the_game(app):
         pygame.K_d: "Shard 3 o'clock close, geode 12 o'clock near, spark 6 "
                     "o'clock far.",
         pygame.K_g: "1 spark: 6 o'clock far.",
-        pygame.K_l: "You drift toward 3 o'clock.",
+        pygame.K_w: "You drift toward 3 o'clock.",
+            pygame.K_l: "You drift toward 3 o'clock.",
         pygame.K_e: "Hull 4 of 4.",
         pygame.K_s: "Score 0. Sector 1, Quiet Shoals. 3 targets left.",
         pygame.K_k: "0 of 0 shots hit. 0 sparks caught. 0 crashes."}
